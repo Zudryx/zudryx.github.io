@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.eleven24games.babydaylog",
+      "sha256_cert_fingerprints": [
+        "20:FE:E9:6F:8D:D1:B3:EE:58:7D:B7:2D:3C:40:0C:5D:E2:D2:16:E1:F7:39:C1:BE:68:C1:5A:E4:C3:4C:98:57"
+      ]
+    }
+  }
+]

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baby day log update</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+:root{color-scheme:light dark;--bg:#f6f7fa;--ink:#171a22;--soft:#5c6272;--alt:#e8ebf3;--go:#171a22;--goi:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1116;--ink:#f3f4f8;--soft:#a3a8b6;--alt:#272b36;--go:#f3f4f8;--goi:#0f1116}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+main{width:100%;max-width:420px;margin:auto}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.015em;margin:0 0 10px}
+p{margin:0 0 20px}.soft{color:var(--soft);font-size:15px;margin:28px 0 12px}
+a,button{display:block;width:100%;min-height:60px;padding:16px 18px;border:0;border-radius:18px;font:600 18px/1.5 system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:var(--go);color:var(--goi)}
+button{min-height:52px;padding:12px 18px;font-size:16px;background:var(--alt);color:var(--ink)}
+:focus-visible{outline:3px solid #ff9776;outline-offset:2px}
+</style></head><body>
+<main id="ready" hidden>
+<h1>New entries for your log</h1>
+<p>Open them in the app to add them.</p>
+<a id="open" href="#">Open in Baby day log</a>
+<p class="soft">App didn’t open? Copy the update, open Baby day log and tap Add an update.</p>
+<button id="copy" type="button">Copy update</button>
+<p class="soft">The update is inside the link. It isn’t sent to this website.</p>
+</main>
+<main id="none">
+<h1>Baby day log</h1>
+<p id="why">This page opens updates sent from the Baby day log app. There’s no update in this link.</p>
+</main>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ function show(){
+  var h=location.hash;try{h=decodeURIComponent(h)}catch(e){}
+  /* only a whole update code is ever passed on to the app */
+  var m=/BDL1\.[A-Za-z0-9+\/]+\.[0-9a-z]+\.1/.exec(h);
+  $('ready').hidden=!m;$('none').hidden=!!m;
+  if(m)$('open').href='babydaylog://add#'+m[0];
+  else if(/BDL1/.test(h))$('why').textContent='Part of this link is missing. Go back to the message, copy all of it, then open Baby day log and tap Add an update.';
+  $('copy').onclick=function(){
+   var b=this,ok=function(){b.textContent='Copied'},no=function(){b.textContent='Couldn’t copy. Copy the message instead.'};
+   try{navigator.clipboard.writeText(m[0]).then(ok,no)}catch(e){no()}
+  };
+ }
+ show();addEventListener('hashchange',show);
+})();
+</script></body></html>
